@@ -20,7 +20,7 @@ const app = express();
 const port = process.env.PORT;
 
 mongoose
-  .connect(process.env.DB, { useNewUrlParser: true })
+  .connect(process.env.DB, { serverSelectionTimeoutMS: 8000 })
   .then(() => console.log(`Database connected successfully`))
   .catch((err) => console.log(err));
 
