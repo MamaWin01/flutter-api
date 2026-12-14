@@ -19,9 +19,12 @@ const app = express();
 const port = process.env.PORT;
 
 mongoose
-  .connect(process.env.DB, { useNewUrlParser: true })
-  .then(() => console.log(`Database connected successfully`))
-  .catch((err) => console.log(err));
+  .connect(process.env.DB, { serverSelectionTimeoutMS: 8000 })
+  .then(() => console.log('Database connected successfully'))
+  .catch((err) => {
+    console.log('DB connect error:', err.message);
+    err.reason?.servers?.forEach((s, name) => console.log(name, s.error?.message));
+});
 
 mongoose.Promise = global.Promise;
 
